@@ -9,7 +9,7 @@ Load two witnesses, compare them side by side, and export the results.
 To install Collatus:
 
 - **Mac**: visit the Mac App Store (coming soon)
-- **Windows**: download the .exe installer: https://github.com/erikannotations/collatus-app/releases/tag/v0.2.0
+- **Windows**: [download the .exe installer](https://github.com/erikannotations/collatus-app/releases/tag/v0.2.0)
 
 
 ## Support

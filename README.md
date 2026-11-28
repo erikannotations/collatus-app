@@ -6,6 +6,12 @@ Collatus is a desktop app for comparing two versions of a text. It is designed f
 
 Load two witnesses, compare them side by side, and export the results.
 
+To install Collatus:
+
+- Mac: visit the Mac App Store (coming soon)
+- Windows: download the .exe installer: https://github.com/erikannotations/collatus-app/releases/tag/v0.2.0
+
+
 ## Support
 
 For help with Collatus, contact [Erik Ketzan](https://www.kcl.ac.uk/people/erik-ketzan). You can also [report a bug or request a feature on GitHub](https://github.com/erikannotations/collatus-app/issues).

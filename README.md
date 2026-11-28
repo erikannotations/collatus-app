@@ -1,6 +1,6 @@
 # Collatus
 
-<img src="docs/assets/collatus-icon.png" alt="Collatus logo" width="192" height="192">
+<img src="docs/assets/collatus-icon.png" alt="Collatus logo" width="144" height="144">
 
 ![Collatus comparing the 1818 and 1831 editions of Frankenstein side by side](store/screenshots/collatus_screenshot_2560x1600.png)
 

@@ -18,7 +18,7 @@ To install Collatus:
 
 For help with Collatus, contact [Erik Ketzan](https://www.kcl.ac.uk/people/erik-ketzan). You can also [report a bug or request a feature on GitHub](https://github.com/erikannotations/collatus-app/issues).
 
-Choose **Compare Frankenstein (1818 and 1831)** on the opening screen to compare Mary Shelley's two editions. Both texts are bundled with the app and work offline. The same files are available as [Variant A, 1818](samples/Frankenstein_1818.txt) and [Variant B, 1831](samples/Frankenstein_1831.txt). They come from Project Gutenberg, with prose reflowed into paragraphs. [1818 edition](https://www.gutenberg.org/ebooks/41445) · [1831 edition](https://www.gutenberg.org/ebooks/42324)
+Choose **Compare Frankenstein (1818 and 1831)** on the opening screen to compare Mary Shelley's two editions. Both texts are bundled with the app and work offline. The same files are available as [Variant A, 1818](samples/Frankenstein_1818.txt) and [Variant B, 1831](samples/Frankenstein_1831.txt). Both editions come from Project Gutenberg. [1818 edition](https://www.gutenberg.org/ebooks/41445) · [1831 edition](https://www.gutenberg.org/ebooks/42324)
 
 Collatus and Coleto align sentences by similarity, group consecutive changed words into one edit, and identify moved sentences. See the [shared alignment model](ALIGNMENT.md).
 

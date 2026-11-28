@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Mac App Store build only. scripts/release-mac.sh supplies the team and application identifiers. The Developer ID DMG is not sandboxed. -->
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <!-- Read files the user opens or drops; write exports to where they choose. -->
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+  <!-- Required for WKWebView's helper processes in the sandbox; without it
+       the window is blank. Collatus makes no network requests itself. -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <key>com.apple.application-identifier</key>
+  <string>APP_IDENTIFIER</string>
+  <key>com.apple.developer.team-identifier</key>
+  <string>TEAM_ID</string>
+</dict>
+</plist>

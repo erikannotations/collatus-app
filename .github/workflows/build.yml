@@ -1,0 +1,49 @@
+name: Build Windows Installers
+
+# Windows installers (NSIS .exe and .msi, unsigned) must be built on Windows,
+# so they are built here. The Mac DMG and App Store package are built locally
+# with scripts/release-mac.sh, which keeps Apple signing certificates off GitHub.
+#
+# Run manually (Actions → Build Windows Installers → Run workflow) or by pushing
+# a v* tag. Download the result from the run's "Artifacts" section.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Run engine tests
+        working-directory: src-tauri
+        run: cargo test --release
+
+      - name: Build installers
+        run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collatus-windows
+          path: |
+            src-tauri/target/release/bundle/msi/*.msi
+            src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 14

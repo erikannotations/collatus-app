@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Python virtualenv (only used to regenerate golden test fixtures)
+.venv/
+
+# Generated icon source (keep the originals, not the modified copy)
+src/icon-32.png
+
+# Claude Code local settings
+.claude/
+CLAUDE.md
+
+# Working notes
+claude code instructions.txt
+CLAUDE collatus gutter fix.md
+dev-log-2026-04-01.md
+dev-log-2026-04-22.md
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Large local test texts (not redistributable)
+test-data/
+
+# Apple signing material — never commit
+*.p12
+*.p8
+*.cer
+*.provisionprofile
+*.certSigningRequest
+signing/
+
+# Local release builds
+release/

@@ -1,0 +1,260 @@
+[
+  {
+    "name": "spacing",
+    "a": "he went in to the house",
+    "b": "he went into the house",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "in to",
+        "b": "into",
+        "type": "whitespace",
+        "category": "script-identifiable"
+      }
+    ]
+  },
+  {
+    "name": "hyphenation",
+    "a": "the end first point",
+    "b": "the end‑first point",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "end first",
+        "b": "end‑first",
+        "type": "hyphenation",
+        "category": "script-identifiable"
+      }
+    ]
+  },
+  {
+    "name": "punctuation",
+    "a": "“Farewell!”",
+    "b": "\"Farewell\"",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "“Farewell!”",
+        "b": "\"Farewell\"",
+        "type": "punctuation",
+        "category": "script-identifiable"
+      }
+    ]
+  },
+  {
+    "name": "combined",
+    "a": "“Farewell!”",
+    "b": "\"farewell\"",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "“Farewell!”",
+        "b": "\"farewell\"",
+        "type": "combined",
+        "category": "script-identifiable"
+      }
+    ]
+  },
+  {
+    "name": "capitalization",
+    "a": "Guys and Dolls",
+    "b": "guys and dolls",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "Guys",
+        "b": "guys",
+        "type": "capitalization",
+        "category": "script-identifiable"
+      },
+      {
+        "id": "1_2",
+        "a": "Dolls",
+        "b": "dolls",
+        "type": "capitalization",
+        "category": "script-identifiable"
+      }
+    ]
+  },
+  {
+    "name": "italics",
+    "a": "the *long* night",
+    "b": "the _long_ night",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "*long*",
+        "b": "_long_",
+        "type": "italics",
+        "category": "script-identifiable"
+      }
+    ]
+  },
+  {
+    "name": "numbers",
+    "a": "Room 17 upstairs",
+    "b": "Room 18 upstairs",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "17",
+        "b": "18",
+        "type": "numbers",
+        "category": "script-identifiable"
+      }
+    ]
+  },
+  {
+    "name": "offset after insertion",
+    "a": "The ship sailed north in the spring. The crew was cheerful and strong. Walton wrote to his sister often.",
+    "b": "Everything had changed. The ship sailed north in the early spring. The crew was cheerful and very strong. Walton wrote to his dear sister often.",
+    "edits": [
+      {
+        "id": "1_ins1",
+        "a": "",
+        "b": "Everything had changed.",
+        "type": "insertion",
+        "category": "other"
+      },
+      {
+        "id": "1_1",
+        "a": "",
+        "b": "early",
+        "type": "insertion",
+        "category": "other"
+      },
+      {
+        "id": "2_1",
+        "a": "",
+        "b": "very",
+        "type": "insertion",
+        "category": "other"
+      },
+      {
+        "id": "3_1",
+        "a": "",
+        "b": "dear",
+        "type": "insertion",
+        "category": "other"
+      }
+    ]
+  },
+  {
+    "name": "sentence split",
+    "a": "He went home, and slept soundly that night.",
+    "b": "He went home. He slept soundly that night.",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "home, and",
+        "b": "home. He",
+        "type": "substitution",
+        "category": "other"
+      }
+    ]
+  },
+  {
+    "name": "sentence merge",
+    "a": "He went home. He slept soundly that night.",
+    "b": "He went home, and slept soundly that night.",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "home. He",
+        "b": "home, and",
+        "type": "substitution",
+        "category": "other"
+      }
+    ]
+  },
+  {
+    "name": "paragraph blocks merge",
+    "a": "Red birds sing.\n\nBlue fish swim.",
+    "b": "Red birds sing and blue fish swim.",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "Red birds sing.",
+        "b": "",
+        "type": "deletion",
+        "category": "other"
+      },
+      {
+        "id": "2_1",
+        "a": "Blue",
+        "b": "Red birds sing and blue",
+        "type": "expansion",
+        "category": "other"
+      }
+    ]
+  },
+  {
+    "name": "rewritten sentence",
+    "a": "Same start here. My father had a sister whom he tenderly loved. Same end here.",
+    "b": "Same start here. Much as they were attached to each other, they seemed inexhaustible. Same end here.",
+    "edits": [
+      {
+        "id": "2_1",
+        "a": "My father had a sister whom he tenderly loved.",
+        "b": "",
+        "type": "deletion",
+        "category": "other"
+      },
+      {
+        "id": "2_ins1",
+        "a": "",
+        "b": "Much as they were attached to each other, they seemed inexhaustible.",
+        "type": "insertion",
+        "category": "other"
+      }
+    ]
+  },
+  {
+    "name": "moved sentence",
+    "a": "First paragraph here.\n\nThe ancient mariner stopped one of three wedding guests at the gate.\n\nSecond paragraph here.\n\nThird paragraph here.",
+    "b": "First paragraph here.\n\nSecond paragraph here.\n\nThird paragraph here.\n\nThe ancient mariner stopped one of three wedding guests at the gate!",
+    "edits": [
+      {
+        "id": "2_1",
+        "a": "The ancient mariner stopped one of three wedding guests at the gate.",
+        "b": "The ancient mariner stopped one of three wedding guests at the gate!",
+        "type": "transposition",
+        "category": "other"
+      }
+    ]
+  },
+  {
+    "name": "empty witness",
+    "a": "",
+    "b": "New text.",
+    "edits": [
+      {
+        "id": "1_ins1",
+        "a": "",
+        "b": "New text.",
+        "type": "insertion",
+        "category": "other"
+      }
+    ]
+  },
+  {
+    "name": "empty texts",
+    "a": "",
+    "b": "",
+    "edits": []
+  },
+  {
+    "name": "punctuation-only tokens",
+    "a": "An — here",
+    "b": "An … here",
+    "edits": [
+      {
+        "id": "1_1",
+        "a": "—",
+        "b": "…",
+        "type": "punctuation",
+        "category": "script-identifiable"
+      }
+    ]
+  }
+]

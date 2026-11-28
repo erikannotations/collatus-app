@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collatus</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Toolbar -->
+    <header id="toolbar">
+      <img src="./32x32.png" id="app-icon" alt="" aria-hidden="true" />
+      <span class="app-title">Collatus</span>
+      <label id="minor-toggle">
+        <input type="checkbox" id="show-minor" checked />
+        Show minor edits
+      </label>
+      <label id="connectors-toggle">
+        <input type="checkbox" id="show-connectors" checked />
+        Show connectors
+      </label>
+      <div id="legend">
+        <span class="legend-item"><span class="legend-swatch swatch-variant"></span>differs</span>
+        <span class="legend-item"><span class="legend-swatch swatch-del"></span>only in A</span>
+        <span class="legend-item"><span class="legend-swatch swatch-add"></span>only in B</span>
+        <span class="legend-item"><span class="legend-swatch swatch-moved"></span>moved</span>
+      </div>
+      <div id="export-controls" class="hidden">
+        <span class="label">Export:</span>
+        <button class="btn-export" data-format="tei"
+          title="For digital editions: both texts with every difference encoded as TEI parallel segmentation (.xml)">TEI XML</button>
+        <button class="btn-export" data-format="html"
+          title="A page you can open in any web browser or share, showing both texts side by side with differences highlighted (.html)">Web page</button>
+        <button class="btn-export" data-format="csv"
+          title="Every difference between the two texts as a row in a table, in reading order (an apparatus), for Excel, Numbers or Google Sheets (.csv)">Spreadsheet</button>
+      </div>
+    </header>
+
+    <!-- Find bar (⌘F / Ctrl+F) — hidden until invoked -->
+    <div id="find-bar" class="hidden" role="search">
+      <input id="find-input" type="text" placeholder="Find in both texts" aria-label="Find in both texts"
+        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      <span id="find-count" aria-live="polite"></span>
+      <button id="find-prev" aria-label="Previous match" title="Previous match (Shift+Enter)">&#x2191;</button>
+      <button id="find-next" aria-label="Next match" title="Next match (Enter)">&#x2193;</button>
+      <button id="find-close" aria-label="Close find" title="Close (Esc)">&times;</button>
+    </div>
+
+    <!-- Error banner -->
+    <div id="error-banner" class="hidden" role="alert">
+      <span id="error-message"></span>
+      <button id="error-dismiss" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- Main comparison area -->
+    <main id="comparison">
+
+      <!-- Unified variant header row (spans full width, hides gutter gap) -->
+      <div id="variant-header-row">
+        <div class="variant-header">
+          <span class="witness-label">Variant A</span>
+          <span class="filename" id="filename-a"></span>
+          <button class="btn-clear hidden" data-side="a">Clear</button>
+        </div>
+        <div id="gutter-header"></div>
+        <div class="variant-header">
+          <span class="witness-label">Variant B</span>
+          <span class="filename" id="filename-b"></span>
+          <button class="btn-clear hidden" data-side="b">Clear</button>
+        </div>
+      </div>
+
+      <!-- Pane row -->
+      <div id="pane-row">
+
+        <!-- Witness A pane -->
+        <section class="pane" id="pane-a" data-side="a">
+          <div class="drop-zone" id="drop-a">
+            <div class="drop-hint">
+              <p>Drop a file here</p>
+              <p class="drop-sub">or <button class="btn-link" id="pick-a">choose a file</button></p>
+              <p class="drop-formats">.txt &nbsp;or&nbsp; .xml</p>
+              <p><button class="btn-link" id="load-sample">Compare Frankenstein (1818 and 1831)</button></p>
+            </div>
+          </div>
+          <div class="pane-content hidden" id="content-a"></div>
+        </section>
+
+        <!-- Central gutter: change-indicator bars are rendered here -->
+        <div id="gutter" aria-hidden="true"></div>
+
+        <!-- Witness B pane -->
+        <section class="pane" id="pane-b" data-side="b">
+          <div class="drop-zone" id="drop-b">
+            <div class="drop-hint">
+              <p>Drop a file here</p>
+              <p class="drop-sub">or <button class="btn-link" id="pick-b">choose a file</button></p>
+              <p class="drop-formats">.txt &nbsp;or&nbsp; .xml</p>
+            </div>
+          </div>
+          <div class="pane-content hidden" id="content-b"></div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- XML import modal -->
+    <div id="xml-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="xml-modal-title">
+      <div class="modal">
+        <h2 id="xml-modal-title">Import XML File</h2>
+        <p>How would you like to import this XML file?</p>
+        <div class="modal-options">
+          <label class="option-card">
+            <input type="radio" name="xml-mode" value="strip" checked />
+            <div>
+              <strong>Strip tags</strong>
+              <span>Compare text content only (recommended)</span>
+            </div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="xml-mode" value="keep" />
+            <div>
+              <strong>Keep as plain text</strong>
+              <span>Compare markup as-is</span>
+            </div>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="xml-cancel" class="btn-secondary">Cancel</button>
+          <button id="xml-confirm" class="btn-primary">Import</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status / loading indicator -->
+    <div id="status-bar" class="hidden">
+      <span id="status-message">Collating&#x2026;</span>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

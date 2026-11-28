@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TEI SYSTEM "tei_all.dtd">
+<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><title>T</title></teiHeader>
+<text><body><p>First <hi rend="i">para</hi>graph,<!-- note --> with   tail.<?pi x?></p>
+<p><![CDATA[raw <cdata>]]> &amp; &#233;t&#xE9;</p>
+<lb/>  <p>crlf
+line</p></body></text></TEI>

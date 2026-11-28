@@ -1,5 +1,7 @@
 # Collatus
 
+![Collatus comparing the 1818 and 1831 editions of Frankenstein side by side](store/screenshots/collatus_screenshot_2560x1600.png)
+
 Collatus is a desktop app for comparing two versions of a text. It is designed for humanities scholars working with textual variants, editorial comparison, and digital humanities materials.
 
 Load two witnesses, compare them side by side, and export the results.
